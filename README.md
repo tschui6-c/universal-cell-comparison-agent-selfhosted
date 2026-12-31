@@ -43,8 +43,8 @@ Full step-by-step Chinese & English Docker explanation: [docs/DEPLOYMENT_GUIDE.m
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/tschui6-c/universal-cell-comparison-agent.git
-cd universal-cell-comparison-agent
+git clone https://github.com/tschui6-c/universal-cell-comparison-agent-selfhosted.git
+cd universal-cell-comparison-agent-selfhosted
 
 # 2. Copy environment configuration template
 cp .env.example .env

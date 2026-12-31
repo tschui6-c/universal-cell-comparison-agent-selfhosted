@@ -42,8 +42,8 @@ flowchart LR
 ### 第 2 步：下载 UCCA 代码
 打开终端（macOS 用 `Terminal`，Windows 用 `PowerShell`），运行：
 ```bash
-git clone https://github.com/tschui6-c/universal-cell-comparison-agent.git
-cd universal-cell-comparison-agent
+git clone https://github.com/tschui6-c/universal-cell-comparison-agent-selfhosted.git
+cd universal-cell-comparison-agent-selfhosted
 ```
 *(或者直接在 GitHub 页面点绿色的 `Code` → `Download ZIP`，解压后在该文件夹打开终端。)*
 
