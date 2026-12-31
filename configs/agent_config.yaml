@@ -1,0 +1,40 @@
+version: 1.0.0
+updated_at: '2026-12-31T00:00:00Z'
+orchestrator:
+  max_retries: 2
+  checkpoint_policies:
+    cp1_data_optimization:
+      require_confirmation_below_confidence: 0.85
+      pause_on_qc_warnings: true
+      allow_auto_pass_when_clean: true
+    cp2_cell_identity:
+      always_confirm_on_conflict: true
+      require_confirmation_below_confidence: 0.8
+    cp3_comparison_plan:
+      require_explicit_user_approval: true
+      allow_bypass_not_comparable: false
+      allow_bypass_privacy_block: false
+    cp4_result_feedback:
+      collect_post_run_feedback: true
+scientific_defaults:
+  bulk_rnaseq:
+    fdr_threshold: 0.05
+    log2fc_threshold: 1.0
+    min_replicates_per_group: 2
+    run_leave_one_out_robustness: true
+  scrnaseq:
+    min_genes_per_cell: 5
+    min_cells_per_gene: 2
+    max_mito_pct: 20.0
+    fdr_threshold: 0.05
+    log2fc_threshold: 0.5
+    de_method: wilcoxon
+  pathway:
+    ora_fdr_threshold: 0.1
+    gsea_permutations: 100
+monitoring:
+  suggestion_thresholds:
+    min_runs_for_latency_alert: 3
+    high_override_rate_threshold: 0.3
+    low_feedback_rating_threshold: 3.0
+    high_error_rate_threshold: 0.2

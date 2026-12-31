@@ -1,0 +1,46 @@
+version: "1.0.0"
+canonical_fields:
+  gene_symbol:
+    ontology: "HGNC"
+    exact_aliases: ["gene_symbol", "gene_name", "gene", "symbol", "hgnc_symbol", "gene_id", "feature", "feature_name"]
+    fuzzy_keywords: ["gene", "symbol", "hgnc", "ensembl", "ensg"]
+  cell_id:
+    ontology: "UCCA:Entity"
+    exact_aliases: ["cell_id", "barcode", "cell_barcode", "obs_names", "cell"]
+    fuzzy_keywords: ["cell", "barcode"]
+  sample_id:
+    ontology: "NCBI:BioSample"
+    exact_aliases: ["sample_id", "sample", "sample_name", "gsm", "replicate_id", "biosample"]
+    fuzzy_keywords: ["sample", "replicate", "gsm"]
+  cell_type:
+    ontology: "CL (Cell Ontology)"
+    exact_aliases: ["cell_type", "celltype", "cell_label", "annotation", "cluster_label", "population"]
+    fuzzy_keywords: ["cell_type", "type", "cluster", "pop", "lineage"]
+  condition:
+    ontology: "EFO / ExperimentalGroup"
+    exact_aliases: ["condition", "group", "treatment", "phenotype", "experimental_group", "status", "cohort"]
+    fuzzy_keywords: ["cond", "group", "treat", "arm", "case", "ctrl"]
+  batch:
+    ontology: "EFO:Batch"
+    exact_aliases: ["batch", "batch_id", "donor", "patient", "plate", "lane", "run_id"]
+    fuzzy_keywords: ["batch", "donor", "plate", "run"]
+  species:
+    ontology: "NCBI Taxonomy"
+    exact_aliases: ["species", "organism", "taxon", "taxonomy"]
+    fuzzy_keywords: ["species", "organism", "taxon"]
+  protein_id:
+    ontology: "UniProt"
+    exact_aliases: ["protein_id", "uniprot", "uniprot_id", "accession", "protein", "protein_name"]
+    fuzzy_keywords: ["protein", "uniprot", "pep"]
+  metabolite_id:
+    ontology: "HMDB / ChEBI"
+    exact_aliases: ["metabolite", "metabolite_id", "compound", "hmdb_id", "chebi_id"]
+    fuzzy_keywords: ["metabolite", "compound", "hmdb"]
+  spatial_x:
+    ontology: "SpatialCoord"
+    exact_aliases: ["x", "coord_x", "spatial_x", "x_coord", "pxl_col_in_fullres"]
+    fuzzy_keywords: ["coord_x", "pos_x"]
+  spatial_y:
+    ontology: "SpatialCoord"
+    exact_aliases: ["y", "coord_y", "spatial_y", "y_coord", "pxl_row_in_fullres"]
+    fuzzy_keywords: ["coord_y", "pos_y"]

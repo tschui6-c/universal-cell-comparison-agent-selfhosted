@@ -1,0 +1,11 @@
+[project]
+name = "universal-cell-comparison-agent"
+version = "0.2.0"
+description = "Universal Cell Comparison Agent (UCCA) — Modular, privacy-aware scientific bioinformatics platform"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra -q"

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.production
+.env.*.local
+*.pem
+*.key
+*.crt
+credentials*.json
+secrets/
+
+# Local Runtime Data & Private Biological Datasets (NEVER COMMIT)
+data/storage/
+data/uploads/
+data/raw/
+data/processed/
+data/reports/
+*.sqlite
+*.db
+.ucca_pgdata/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

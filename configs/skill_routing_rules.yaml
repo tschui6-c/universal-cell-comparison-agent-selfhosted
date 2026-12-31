@@ -1,0 +1,46 @@
+version: "1.0.0"
+routing_rules:
+  gene_expression:
+    enabled: true
+    supported_modalities: ["bulk_rnaseq", "scrnaseq"]
+    requires_gpu: false
+    gpu_cell_threshold: 250000
+    priority: 10
+  pathway_analysis:
+    enabled: true
+    supported_modalities: ["bulk_rnaseq", "scrnaseq", "proteomics"]
+    depends_on: ["gene_expression"]
+    requires_gpu: false
+    priority: 20
+  cell_function:
+    enabled: true
+    supported_modalities: ["bulk_rnaseq", "scrnaseq", "functional_assay"]
+    requires_gpu: false
+    priority: 30
+  protein_analysis:
+    enabled: true
+    supported_modalities: ["proteomics"]
+    requires_gpu: false
+    priority: 25
+  metabolism:
+    enabled: true
+    supported_modalities: ["metabolomics", "bulk_rnaseq", "scrnaseq"]
+    requires_gpu: false
+    priority: 35
+  morphology:
+    enabled: true
+    supported_modalities: ["microscopy_image"]
+    requires_gpu: false
+    gpu_preferred_for_deep_segmentation: true
+    priority: 15
+  spatial_analysis:
+    enabled: true
+    supported_modalities: ["spatial_transcriptomics"]
+    requires_gpu: false
+    priority: 20
+  literature_retrieval:
+    enabled: true
+    supported_modalities: ["bulk_rnaseq", "scrnaseq", "proteomics", "metabolomics", "microscopy_image", "spatial_transcriptomics"]
+    requires_external_network: true
+    requires_gpu: false
+    priority: 90
