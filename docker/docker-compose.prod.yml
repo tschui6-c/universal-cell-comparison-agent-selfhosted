@@ -1,0 +1,32 @@
+# Production Docker Compose override:
+# Run with: docker compose -f docker-compose.yml -f docker/docker-compose.prod.yml up -d --build
+# Removes public host port bindings for PostgreSQL and Redis and adds Caddy HTTPS reverse proxy.
+services:
+  postgres:
+    ports: []
+
+  redis:
+    ports: []
+
+  backend:
+    environment:
+      APP_ENV: production
+      SEED_DEMO_USERS: "false"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile.example:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  caddy_data:
+  caddy_config:
