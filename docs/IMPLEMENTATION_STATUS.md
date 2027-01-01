@@ -50,3 +50,12 @@ Status Legend:
 | R Runtime (`DESeq2`, `edgeR`, `clusterProfiler`) | `skills/gene_expression/r_deseq2_adapter.py` | `PENDING EXTERNAL CONFIGURATION` | Optional R container extension; Python native Bulk/scRNA-seq & ORA/GSEA engines run natively |
 | CellProfiler / Cellpose Deep Segmentation | `skills/morphology/skill.py` | `PENDING EXTERNAL CONFIGURATION` | Optional GPU imaging worker; Pillow + SciPy Otsu morphology segmentation runs natively |
 | S3-Compatible Object Storage | `backend/database/storage.py` | `PENDING EXTERNAL CONFIGURATION` | Install `boto3` and set `STORAGE_BACKEND=s3` + bucket credentials; immutable local storage active by default |
+
+---
+
+## Planned Enhancements & User Feedback Roadmap
+
+| Priority | Feature / Feedback Item | Target Modules | Status | Specification |
+| :--- | :--- | :--- | :--- | :--- |
+| **P1** | **Cross-Species 1:1 Ortholog Comparison (Ensembl BioMart / HCOP)** — Opt-in Checkpoint 1 switch, transparent mapping-loss statistics, `COMPARABLE_WITH_ADJUSTMENT` upgrade, and within-species effect-size / pathway concordance mode | `agent/data_optimization/`, `agent/comparison_planning/engine.py`, Checkpoint 1 UI | `PROPOSED` | [CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md](./CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md) |
+
