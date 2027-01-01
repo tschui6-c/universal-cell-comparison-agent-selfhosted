@@ -57,5 +57,5 @@ Status Legend:
 
 | Priority | Feature / Feedback Item | Target Modules | Status | Specification |
 | :--- | :--- | :--- | :--- | :--- |
-| **P1** | **Cross-Species 1:1 Ortholog Comparison (Ensembl BioMart / HCOP)** — Opt-in Checkpoint 1 switch, transparent mapping-loss statistics, `COMPARABLE_WITH_ADJUSTMENT` upgrade, and within-species effect-size / pathway concordance mode | `agent/data_optimization/`, `agent/comparison_planning/engine.py`, Checkpoint 1 UI | `PROPOSED` | [CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md](./CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md) |
+| **P1** | **Cross-Species 1:1 Ortholog Comparison (Ensembl BioMart / HCOP)** — Conditional Checkpoint 1 switch (shown **only** when cross-species datasets have verified 1:1 ortholog hits), transparent mapping-loss statistics, `COMPARABLE_WITH_ADJUSTMENT` upgrade, and within-species effect-size / pathway concordance mode | `agent/data_optimization/`, `agent/comparison_planning/engine.py`, Checkpoint 1 UI | `PROPOSED` | [CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md](./CROSS_SPECIES_ORTHOLOGY_FEEDBACK.md) |
 

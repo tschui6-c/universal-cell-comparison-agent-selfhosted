@@ -44,12 +44,15 @@ While this fail-safe behavior correctly prevents scientifically invalid naive co
 1. **New Module (`agent/data_optimization/ortholog_mapper.py`)**:
    - Bundle a lightweight, versioned **Ensembl BioMart / HCOP high-confidence Human–Mouse 1:1 ortholog lookup table** (keyed by Ensembl stable ID + official HGNC/MGI gene symbols, recording Ensembl release version).
    - Strictly map **only 1:1 high-confidence orthologs** by default; explicitly exclude 1:many, many:many, and unmapped genes rather than silently guessing.
-2. **Checkpoint 1 Explicit Opt-In Switch**:
-   - Add an explicit researcher-controlled checkbox at **Checkpoint 1 (Data Optimization Review)**:
-     - `[ ] Enable verified 1:1 Human–Mouse ortholog conversion (Ensembl BioMart / HCOP)` (default: **OFF**).
-   - Display a **Transparent Ortholog Mapping Loss Report** before confirmation:
+2. **Checkpoint 1 Conditional Opt-In Switch (Contextual Visibility — Never Shown Unnecessarily)**:
+   - **Trigger Gate (`ortholog_probe`)**: Run a fast read-only pre-check during Checkpoint 1 preparation:
+     - **Same-species comparison** → **Completely hidden** (zero UI clutter).
+     - **Cross-species comparison with 0 matched 1:1 orthologs** → **Switch hidden**; retain `NOT_COMPARABLE` with an explicit notice that no high-confidence 1:1 orthologs were found.
+     - **Cross-species comparison with verified 1:1 ortholog hits detected (`matched_1to1_count >= 1`)** → **Dynamically surface** the optional switch at **Checkpoint 1 (Data Optimization Review)**:
+       - `[ ] Enable verified 1:1 ortholog conversion (Ensembl BioMart / HCOP)` (default: **OFF**).
+   - Display a **Transparent Ortholog Mapping Loss Preview** alongside the switch before confirmation:
      - Total input features
-     - Successfully mapped 1:1 orthologs (count & %)
+     - Detected 1:1 ortholog matches (count & %)
      - Excluded 1:many / many:many paralogs (count & examples)
      - Unmapped / species-specific genes (count & notable marker examples)
 3. **Comparability Upgrade (`agent/comparison_planning/engine.py`)**:
